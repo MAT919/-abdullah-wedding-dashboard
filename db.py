@@ -39,6 +39,16 @@ _BASE_BACK_COLS = ["Cards", "Remark"]
 def _hf_config() -> Tuple[Optional[str], Optional[str]]:
     repo_id = os.environ.get("HF_DATASET_REPO", "").strip()
     token = os.environ.get("HF_TOKEN", "").strip()
+
+    if not (repo_id and token):
+        try:
+            import streamlit as st
+
+            repo_id = repo_id or str(st.secrets.get("HF_DATASET_REPO", "")).strip()
+            token = token or str(st.secrets.get("HF_TOKEN", "")).strip()
+        except Exception:
+            pass
+
     if repo_id and token:
         return repo_id, token
     return None, None
